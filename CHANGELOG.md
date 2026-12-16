@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — cu.uci.android.apklis-v202609030.apk — SHA-256: `4d23c1a911ed4a9b53762ab44fe8f6371a58a32072c055c26444b9de25ace305`
+
+- Renamed Related RE Repositories and linked Picta, Ticket and Viajando.
+
 ## 2026-11-15 — cu.uci.android.apklis-v202609030.apk — SHA-256: `4d23c1a911ed4a9b53762ab44fe8f6371a58a32072c055c26444b9de25ace305`
 
 - Replaced JADX `??` unknown-type parse placeholders and inlined `Closeable.use` try-with-resources artifacts in `ApkDownloadService.java`, `PaymentProvider.java`, and `AppDetailActivity.java`, advancing `make compile-audit` past the parse phase to full symbol/type attribution (`3,165` errors dominated by synthetic `defpackage.*` imports).
