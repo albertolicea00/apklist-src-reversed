@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 — cu.uci.android.apklis-v202609030.apk — SHA-256: `4d23c1a911ed4a9b53762ab44fe8f6371a58a32072c055c26444b9de25ace305`
+
+- Corrected stale `README.md` project-status table: extraction complete, main-package reconstruction complete (24/26), static analysis complete, build validation in progress.
+- Re-ran `make compile-audit` against `android-36/android.jar` and `.workspace/tools/target-bytecode.jar`: unchanged at 3,165 attribution errors in 24 files; marked the compile-audit setup task done in `TODO.md` (32/34) and refreshed progress via `make progress`.
+- Regenerated the stale pre-decompilation repository inventory table in `README.md`.
+
 ## 2026-12-16 — cu.uci.android.apklis-v202609030.apk — SHA-256: `4d23c1a911ed4a9b53762ab44fe8f6371a58a32072c055c26444b9de25ace305`
 
 - Renamed Related RE Repositories and linked Picta, Ticket and Viajando.

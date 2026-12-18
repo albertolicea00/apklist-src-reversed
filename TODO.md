@@ -57,7 +57,7 @@
 - [x] Classify unlinked main-package sources in `docs/unmapped-source-review.md`
 - [x] Populate `mappings/classes.json` with verified obfuscated-to-clean class mappings
 - [x] Reconstruct clean classes under `app/src/main/java/` with `@obfuscated_class` annotations
-- [ ] Set up local `target-bytecode.jar` with dex2jar and run `make compile-audit` (`docs/java-compilation.md`)
+- [x] Set up local `target-bytecode.jar` with dex2jar and run `make compile-audit` (`docs/java-compilation.md`)
 
 ## Dynamic Validation (When Emulator Available)
 

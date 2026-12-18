@@ -7,9 +7,9 @@
 ![Last Update](https://img.shields.io/badge/Last%20Update-November%202026-lightgrey?style=flat-square)
 
 <!-- 50 blocks; each full block = 2% (average of TODO tasks and source reconstruction) --> <!-- do not delete this progress-bar-->
-<span style="white-space: nowrap;"><code>[█████████████████████████████████████████████░░░░░] 91%</code></span>
+<span style="white-space: nowrap;"><code>[██████████████████████████████████████████████░░░░] 93%</code></span>
 
-**Task-list progress: 31/34 completed (91%); 3 pending. Source reconstruction: 24/26 exact source links (92%).** Tasks have equal weight; overall bar averages task-list progress and exact main-package source links. This is not verified code coverage or a working-app percentage. Run `make progress` or `make inventory` to refresh it from [TODO.md](TODO.md) and `scripts/mapping-stats.sh`.
+**Task-list progress: 32/34 completed (94%); 2 pending. Source reconstruction: 24/26 exact source links (92%).** Tasks have equal weight; overall bar averages task-list progress and exact main-package source links. This is not verified code coverage or a working-app percentage. Run `make progress` or `make inventory` to refresh it from [TODO.md](TODO.md) and `scripts/mapping-stats.sh`.
 
 **Main-package exact source links: 24/26 (92% — 24 clean files, 2 unlinked, 0 mapping issues).** This counts original Java classes with one exact clean-source candidate; it does not verify implementation completeness. The [reconstruction inventory](docs/reconstruction-inventory.md) reports current counts, and the [unlinked-source review ledger](docs/unmapped-source-review.md) tracks per-source classifications.
 
@@ -48,10 +48,10 @@ See [metadata extraction](docs/target-metadata.md) to reproduce these values fro
 | Area | Status | Current state |
 | :--- | :--- | :--- |
 | APK identification and baseline setup | Complete for current APK | Target APK placed in `.workspace/bin/cu.uci.android.apklis-v202609030.apk`; metadata, SHA-256, and repository structure verified. |
-| Static extraction (`src/`, `smali/`, `app/`) | Pending | Run `make decompile` to extract JADX Java, Apktool smali, decoded resources, assets, and manifest. |
-| Clean Java reconstruction | Not started | Directory layout and `mappings/classes.json` initialized; awaits static extraction. |
-| Protocol and feature analysis | Not started | Topic templates created in `docs/` for architecture, networking/API, package installer, payments, storage, and security. |
-| Build and behavioral validation | Not started | Compiler audit (`scripts/compile-reconstruction.py`) and runtime validation docs prepared. |
+| Static extraction (`src/`, `smali/`, `app/`) | Complete for current APK | Decompiled with JADX `1.5.6` and Apktool `3.0.3`; local smali archived to `.workspace/archives/smali-2.0.1.202609030.zip`. |
+| Clean Java reconstruction | Main package complete | 24/26 exact source links: 20 top-level entrypoints plus 4 `defpackage` collaborators; the 2 unlinked files (`R.java`, a synthetic lambda) are reviewed in `docs/unmapped-source-review.md`. |
+| Protocol and feature analysis | Static baseline complete | Architecture, installer, payments, networking, security, storage, and domain model documented in `docs/`. |
+| Build and behavioral validation | In progress | `make compile-audit` passes the parse phase but fails attribution with 3,165 errors in 24 files, dominated by synthetic `defpackage.*` imports (`docs/java-compilation.md`); isolated emulator runtime checks pending. |
 
 See the [task list](TODO.md) for specific remaining work. Paused sessions record a temporary checkpoint in `.workspace/handoff.md`. The bar above tracks completed checklist items; full reconstruction and Android behavior remain unverified.
 
@@ -123,17 +123,17 @@ For complete details, branching guidelines, and the APK upgrade procedure, see [
 
 *Generated files under `.workspace/` and the local `smali/` directory are excluded from Git, except for `.gitkeep` files, which keep the empty directory structure in clones. `handoff.md` is tracked so a paused session can be resumed. A fresh clone needs the matching APK to regenerate smali, or a separately obtained versioned smali ZIP.*
 
-Repository inventory for the current target (2026-11-14, pre-decompilation):
+Repository inventory for the current target (2026-12-17):
 
 | Item | Count | Location |
 | :--- | ---: | :--- |
-| Decompiled Java files | 0 | `src/` (pending `make decompile`) |
-| Clean Java reconstruction files | 0 | `app/src/main/java/` |
-| Local smali files | 0 | `smali/` (ignored by Git; pending `make decompile`) |
-| Extracted resource files | 0 | `app/res/` (pending `make decompile`) |
-| Extracted asset files | 0 | `app/assets/` (pending `make decompile`) |
+| Decompiled Java files | 26 | `src/` |
+| Clean Java reconstruction files | 24 | `app/src/main/java/` |
+| Local smali files | 5,152 | `smali/` (ignored by Git) |
+| Extracted resource files | 78 | `app/res/` |
+| Extracted asset files | 2 | `app/assets/` |
 | Topic documents | 13 | `docs/` |
-| Class mappings | 0 | `mappings/classes.json` |
+| Class mappings | 24 | `mappings/classes.json` |
 | Analysis scripts | 7 | `scripts/` |
 
 *These are file and mapping counts, not a measure of reconstruction completeness.*
