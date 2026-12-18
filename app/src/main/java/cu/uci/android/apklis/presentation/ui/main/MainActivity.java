@@ -35,7 +35,6 @@ import com.facebook.shimmer.ShimmerFrameLayout;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.gson.Gson;
-import cu.uci.android.apklis.R;
 import cu.uci.android.apklis.di.AppApplication;
 import cu.uci.android.apklis.presentation.service.ApkDownloadService;
 import cu.uci.android.apklis.presentation.ui.action.ActionFormActivity;
@@ -251,7 +250,7 @@ public final class MainActivity extends vi {
     public final hw1 d0 = new hw1(this, 1);
     public final Handler B0 = new Handler(Looper.getMainLooper());
     public final Handler C0 = new Handler(Looper.getMainLooper());
-    public final ag2 K0 = new ag2(R.id.nav_apps);
+    public final ag2 K0 = new ag2(cu.uci.android.apklis.R.id.nav_apps);
     public final ag2 L0 = new ag2(0);
     public final Handler N0 = new Handler(Looper.getMainLooper());
 
@@ -284,7 +283,7 @@ public final class MainActivity extends vi {
         mainActivity.P0 = i;
         PendingIntent activity = PendingIntent.getActivity(mainActivity, i, intent, 201326592);
         t72 t72Var = new t72(mainActivity, "apklis_notifications_nats");
-        t72Var.r.icon = R.mipmap.ic_launcher;
+        t72Var.r.icon = cu.uci.android.apklis.R.mipmap.ic_launcher;
         String strB = w42Var.getName();
         if (strB == null && (strB = w42Var.getType()) == null) {
             strB = "Apklis";
@@ -315,7 +314,7 @@ public final class MainActivity extends vi {
             rf1.W("rootView");
             throw null;
         }
-        View viewFindViewById = view.findViewById(R.id.shimmerHome);
+        View viewFindViewById = view.findViewById(cu.uci.android.apklis.R.id.shimmerHome);
         NestedScrollView nestedScrollView = this.j0;
         if (nestedScrollView == null) {
             rf1.W("nestedScrollHome");
@@ -513,10 +512,10 @@ public final class MainActivity extends vi {
                 rf1.W("ivProfile");
                 throw null;
             }
-            circleImageView3.setImageResource(R.drawable.profile);
+            circleImageView3.setImageResource(cu.uci.android.apklis.R.drawable.profile);
             CircleImageView circleImageView4 = this.R;
             if (circleImageView4 != null) {
-                circleImageView4.setColorFilter(getColor(R.color.text_secondary), PorterDuff.Mode.SRC_IN);
+                circleImageView4.setColorFilter(getColor(cu.uci.android.apklis.R.color.text_secondary), PorterDuff.Mode.SRC_IN);
                 return;
             } else {
                 rf1.W("ivProfile");
@@ -546,14 +545,14 @@ public final class MainActivity extends vi {
             rf1.W("ivProfile");
             throw null;
         }
-        int dimensionPixelSize = getResources().getDimensionPixelSize(R.dimen.profile_avatar_size);
+        int dimensionPixelSize = getResources().getDimensionPixelSize(cu.uci.android.apklis.R.dimen.profile_avatar_size);
         Bitmap bitmapCreateBitmap = Bitmap.createBitmap(dimensionPixelSize, dimensionPixelSize, Bitmap.Config.ARGB_8888);
         bitmapCreateBitmap.getClass();
         Canvas canvas = new Canvas(bitmapCreateBitmap);
         float f = dimensionPixelSize;
         float f2 = f / 2.0f;
         Paint paint = new Paint(1);
-        paint.setColor(getColor(R.color.colorPrimary));
+        paint.setColor(getColor(cu.uci.android.apklis.R.color.colorPrimary));
         canvas.drawCircle(f2, f2, f2, paint);
         if (!qb3.U(upperCase)) {
             Paint paint2 = new Paint(1);
@@ -588,13 +587,13 @@ public final class MainActivity extends vi {
             rf1.W("btnUpdateAll");
             throw null;
         }
-        materialButton.setText(!zIsEmpty ? getString(R.string.cancel_all) : getString(R.string.update_all));
+        materialButton.setText(!zIsEmpty ? getString(cu.uci.android.apklis.R.string.cancel_all) : getString(cu.uci.android.apklis.R.string.update_all));
         MaterialButton materialButton2 = this.q0;
         if (materialButton2 == null) {
             rf1.W("btnUpdateAll");
             throw null;
         }
-        materialButton2.setBackgroundTintList(ColorStateList.valueOf(!zIsEmpty ? getColor(android.R.color.holo_red_light) : getColor(R.color.colorPrimary)));
+        materialButton2.setBackgroundTintList(ColorStateList.valueOf(!zIsEmpty ? getColor(android.R.color.holo_red_light) : getColor(cu.uci.android.apklis.R.color.colorPrimary)));
         iw1 iw1Var = this.O0;
         Handler handler = this.N0;
         if (zIsEmpty) {
@@ -611,13 +610,13 @@ public final class MainActivity extends vi {
         }
         kx1 kx1Var = new kx1(this, 0);
         f6 f6Var = (f6) kx1Var.g;
-        f6Var.d = getString(R.string.login_required_title);
+        f6Var.d = getString(cu.uci.android.apklis.R.string.login_required_title);
         f6Var.f = str;
-        String string = getString(R.string.login);
+        String string = getString(cu.uci.android.apklis.R.string.login);
         qv1 qv1Var = new qv1(1, this);
         f6Var.g = string;
         f6Var.h = qv1Var;
-        f6Var.i = getString(R.string.cancel);
+        f6Var.i = getString(cu.uci.android.apklis.R.string.cancel);
         f6Var.j = null;
         kx1Var.m().show();
         return true;
@@ -625,10 +624,10 @@ public final class MainActivity extends vi {
 
     public final void K(int i) {
         Object obj;
-        if (i == R.id.nav_apps) {
+        if (i == cu.uci.android.apklis.R.id.nav_apps) {
             obj = "Applications";
         } else {
-            obj = i == R.id.nav_games ? "Games" : null;
+            obj = i == cu.uci.android.apklis.R.id.nav_games ? "Games" : null;
         }
         ag2 ag2Var = this.K0;
         if (obj != null && ag2Var.h() != i) {
@@ -648,7 +647,7 @@ public final class MainActivity extends vi {
             }
         }
         ag2Var.i(i);
-        if (i == R.id.nav_apps) {
+        if (i == cu.uci.android.apklis.R.id.nav_apps) {
             k71 k71Var2 = this.G;
             if (k71Var2 != null) {
                 k71Var2.o("Applications");
@@ -658,7 +657,7 @@ public final class MainActivity extends vi {
                 throw null;
             }
         }
-        if (i == R.id.nav_games) {
+        if (i == cu.uci.android.apklis.R.id.nav_games) {
             k71 k71Var3 = this.G;
             if (k71Var3 != null) {
                 k71Var3.o("Games");
@@ -1300,7 +1299,6 @@ public final class MainActivity extends vi {
                 int i9 = ((i4 & 896) == 256 ? 1 : i2) | ((i7 == 4 || n70Var.h(o10Var)) ? 1 : i2);
                 Object objR4 = n70Var.R();
                 if (i9 != 0 || objR4 == obj4) {
-                    v11Var4 = v11Var2;
                     i3 = 1;
                     Object obj7 = new v11() { // from class: wv1
                         @Override // defpackage.v11
@@ -1338,7 +1336,6 @@ public final class MainActivity extends vi {
                     n70Var.o0(obj7);
                     obj3 = obj7;
                 } else {
-                    v11Var4 = v11Var2;
                     i3 = 1;
                     obj3 = objR4;
                 }
@@ -1352,15 +1349,14 @@ public final class MainActivity extends vi {
                     obj8 = m10Var2;
                 }
                 k11 k11Var2 = (k11) obj8;
-                z2 = i2;
-                boolean z7 = i3;
+                z2 = i2 != 0;
+                boolean z7 = i3 != 0;
                 au3.c(list, zBooleanValue, v11Var5, v11Var6, v11Var7, k11Var2, n70Var, 0);
                 n70Var.q(z7);
                 z3 = z7;
             } else {
                 v11Var3 = v11Var;
-                v11Var4 = v11Var2;
-                z2 = 0;
+                z2 = false;
                 z3 = true;
                 n70Var.f0(653838870);
             }
@@ -1442,7 +1438,7 @@ public final class MainActivity extends vi {
                     final int i11 = 1;
                     if (n70Var2.W(iIntValue & 1, (iIntValue & 19) != 18)) {
                         MainActivity mainActivity2 = this.e;
-                        List listX = me1.X(mainActivity2.getString(R.string.nav_games), mainActivity2.getString(R.string.nav_apps), mainActivity2.getString(R.string.nav_search), mainActivity2.getString(R.string.nav_updates));
+                        List listX = me1.X(mainActivity2.getString(cu.uci.android.apklis.R.string.nav_games), mainActivity2.getString(cu.uci.android.apklis.R.string.nav_apps), mainActivity2.getString(cu.uci.android.apklis.R.string.nav_search), mainActivity2.getString(cu.uci.android.apklis.R.string.nav_updates));
                         jh0 jh0Var2 = nuVar.a;
                         long j = nuVar.b;
                         float fW = jh0Var.w((d90.d(j) ? jh0Var2.j0(d90.h(j)) : Float.POSITIVE_INFINITY) / listX.size());
@@ -1475,7 +1471,7 @@ public final class MainActivity extends vi {
                         ke2.m(n70Var2, e70.h);
                         ke2.p(n70Var2, e70.d, h12VarZ);
                         int i13 = i;
-                        boolean z3 = i13 == R.id.nav_games;
+                        boolean z3 = i13 == cu.uci.android.apklis.R.id.nav_games;
                         String str = (String) listX.get(0);
                         final v11 v11Var3 = v11Var2;
                         boolean zF3 = n70Var2.f(v11Var3);
@@ -1491,19 +1487,19 @@ public final class MainActivity extends vi {
                                     switch (i14) {
                                         case 0:
                                             int i15 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_games));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_games));
                                             break;
                                         case 1:
                                             int i16 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_apps));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_apps));
                                             break;
                                         case 2:
                                             int i17 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_search));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_search));
                                             break;
                                         default:
                                             int i18 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_updates));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_updates));
                                             break;
                                     }
                                     return os3Var;
@@ -1511,8 +1507,8 @@ public final class MainActivity extends vi {
                             };
                             n70Var2.o0(objR3);
                         }
-                        mainActivity2.x(z3, R.drawable.games_outline, str, (k11) objR3, fC, 0, ax2.h(), n70Var2, 0, 32);
-                        boolean z4 = i13 == R.id.nav_apps;
+                        mainActivity2.x(z3, cu.uci.android.apklis.R.drawable.games_outline, str, (k11) objR3, fC, 0, ax2.h(), n70Var2, 0, 32);
+                        boolean z4 = i13 == cu.uci.android.apklis.R.id.nav_apps;
                         String str2 = (String) listX.get(1);
                         boolean zF4 = n70Var2.f(v11Var3);
                         Object objR4 = n70Var2.R();
@@ -1523,8 +1519,8 @@ public final class MainActivity extends vi {
                             if (objR4 == jwVar) {
                             }
                             jw jwVar3 = jwVar;
-                            mainActivity2.x(z4, R.drawable.apps_outline, str2, (k11) objR4, fC, 0, ax2.h(), n70Var2, 0, 32);
-                            if (i13 == R.id.nav_search) {
+                            mainActivity2.x(z4, cu.uci.android.apklis.R.drawable.apps_outline, str2, (k11) objR4, fC, 0, ax2.h(), n70Var2, 0, 32);
+                            if (i13 == cu.uci.android.apklis.R.id.nav_search) {
                                 z = true;
                             } else {
                                 z = false;
@@ -1543,19 +1539,19 @@ public final class MainActivity extends vi {
                                         switch (i14) {
                                             case 0:
                                                 int i15 = MainActivity.Q0;
-                                                v11Var4.g(Integer.valueOf(R.id.nav_games));
+                                                v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_games));
                                                 break;
                                             case 1:
                                                 int i16 = MainActivity.Q0;
-                                                v11Var4.g(Integer.valueOf(R.id.nav_apps));
+                                                v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_apps));
                                                 break;
                                             case 2:
                                                 int i17 = MainActivity.Q0;
-                                                v11Var4.g(Integer.valueOf(R.id.nav_search));
+                                                v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_search));
                                                 break;
                                             default:
                                                 int i18 = MainActivity.Q0;
-                                                v11Var4.g(Integer.valueOf(R.id.nav_updates));
+                                                v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_updates));
                                                 break;
                                         }
                                         return os3Var;
@@ -1563,8 +1559,8 @@ public final class MainActivity extends vi {
                                 };
                                 n70Var2.o0(objR);
                             }
-                            mainActivity2.x(z, R.drawable.ic_search, str3, (k11) objR, fC, 0, ax2.h(), n70Var2, 0, 32);
-                            if (i13 == R.id.nav_updates) {
+                            mainActivity2.x(z, cu.uci.android.apklis.R.drawable.ic_search, str3, (k11) objR, fC, 0, ax2.h(), n70Var2, 0, 32);
+                            if (i13 == cu.uci.android.apklis.R.id.nav_updates) {
                                 z2 = true;
                             } else {
                                 z2 = false;
@@ -1583,19 +1579,19 @@ public final class MainActivity extends vi {
                                         switch (i14) {
                                             case 0:
                                                 int i15 = MainActivity.Q0;
-                                                v11Var4.g(Integer.valueOf(R.id.nav_games));
+                                                v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_games));
                                                 break;
                                             case 1:
                                                 int i16 = MainActivity.Q0;
-                                                v11Var4.g(Integer.valueOf(R.id.nav_apps));
+                                                v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_apps));
                                                 break;
                                             case 2:
                                                 int i17 = MainActivity.Q0;
-                                                v11Var4.g(Integer.valueOf(R.id.nav_search));
+                                                v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_search));
                                                 break;
                                             default:
                                                 int i18 = MainActivity.Q0;
-                                                v11Var4.g(Integer.valueOf(R.id.nav_updates));
+                                                v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_updates));
                                                 break;
                                         }
                                         return os3Var;
@@ -1603,7 +1599,7 @@ public final class MainActivity extends vi {
                                 };
                                 n70Var2.o0(objR2);
                             }
-                            mainActivity2.x(z2, R.drawable.ic_updates, str4, (k11) objR2, fC, i2, ax2.h(), n70Var2, 0, 0);
+                            mainActivity2.x(z2, cu.uci.android.apklis.R.drawable.ic_updates, str4, (k11) objR2, fC, i2, ax2.h(), n70Var2, 0, 0);
                             n70Var2.q(true);
                         }
                         objR4 = new k11() { // from class: zv1
@@ -1615,19 +1611,19 @@ public final class MainActivity extends vi {
                                 switch (i14) {
                                     case 0:
                                         int i15 = MainActivity.Q0;
-                                        v11Var4.g(Integer.valueOf(R.id.nav_games));
+                                        v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_games));
                                         break;
                                     case 1:
                                         int i16 = MainActivity.Q0;
-                                        v11Var4.g(Integer.valueOf(R.id.nav_apps));
+                                        v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_apps));
                                         break;
                                     case 2:
                                         int i17 = MainActivity.Q0;
-                                        v11Var4.g(Integer.valueOf(R.id.nav_search));
+                                        v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_search));
                                         break;
                                     default:
                                         int i18 = MainActivity.Q0;
-                                        v11Var4.g(Integer.valueOf(R.id.nav_updates));
+                                        v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_updates));
                                         break;
                                 }
                                 return os3Var;
@@ -1635,8 +1631,8 @@ public final class MainActivity extends vi {
                         };
                         n70Var2.o0(objR4);
                         jw jwVar4 = jwVar;
-                        mainActivity2.x(z4, R.drawable.apps_outline, str2, (k11) objR4, fC, 0, ax2.h(), n70Var2, 0, 32);
-                        if (i13 == R.id.nav_search) {
+                        mainActivity2.x(z4, cu.uci.android.apklis.R.drawable.apps_outline, str2, (k11) objR4, fC, 0, ax2.h(), n70Var2, 0, 32);
+                        if (i13 == cu.uci.android.apklis.R.id.nav_search) {
                             z = true;
                         } else {
                             z = false;
@@ -1655,19 +1651,19 @@ public final class MainActivity extends vi {
                                     switch (i14) {
                                         case 0:
                                             int i15 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_games));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_games));
                                             break;
                                         case 1:
                                             int i16 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_apps));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_apps));
                                             break;
                                         case 2:
                                             int i17 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_search));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_search));
                                             break;
                                         default:
                                             int i18 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_updates));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_updates));
                                             break;
                                     }
                                     return os3Var;
@@ -1684,19 +1680,19 @@ public final class MainActivity extends vi {
                                     switch (i14) {
                                         case 0:
                                             int i15 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_games));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_games));
                                             break;
                                         case 1:
                                             int i16 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_apps));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_apps));
                                             break;
                                         case 2:
                                             int i17 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_search));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_search));
                                             break;
                                         default:
                                             int i18 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_updates));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_updates));
                                             break;
                                     }
                                     return os3Var;
@@ -1704,8 +1700,8 @@ public final class MainActivity extends vi {
                             };
                             n70Var2.o0(objR);
                         }
-                        mainActivity2.x(z, R.drawable.ic_search, str5, (k11) objR, fC, 0, ax2.h(), n70Var2, 0, 32);
-                        if (i13 == R.id.nav_updates) {
+                        mainActivity2.x(z, cu.uci.android.apklis.R.drawable.ic_search, str5, (k11) objR, fC, 0, ax2.h(), n70Var2, 0, 32);
+                        if (i13 == cu.uci.android.apklis.R.id.nav_updates) {
                             z2 = true;
                         } else {
                             z2 = false;
@@ -1724,19 +1720,19 @@ public final class MainActivity extends vi {
                                     switch (i14) {
                                         case 0:
                                             int i15 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_games));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_games));
                                             break;
                                         case 1:
                                             int i16 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_apps));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_apps));
                                             break;
                                         case 2:
                                             int i17 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_search));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_search));
                                             break;
                                         default:
                                             int i18 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_updates));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_updates));
                                             break;
                                     }
                                     return os3Var;
@@ -1753,19 +1749,19 @@ public final class MainActivity extends vi {
                                     switch (i14) {
                                         case 0:
                                             int i15 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_games));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_games));
                                             break;
                                         case 1:
                                             int i16 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_apps));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_apps));
                                             break;
                                         case 2:
                                             int i17 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_search));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_search));
                                             break;
                                         default:
                                             int i18 = MainActivity.Q0;
-                                            v11Var4.g(Integer.valueOf(R.id.nav_updates));
+                                            v11Var4.g(Integer.valueOf(cu.uci.android.apklis.R.id.nav_updates));
                                             break;
                                     }
                                     return os3Var;
@@ -1773,7 +1769,7 @@ public final class MainActivity extends vi {
                             };
                             n70Var2.o0(objR2);
                         }
-                        mainActivity2.x(z2, R.drawable.ic_updates, str6, (k11) objR2, fC, i2, ax2.h(), n70Var2, 0, 0);
+                        mainActivity2.x(z2, cu.uci.android.apklis.R.drawable.ic_updates, str6, (k11) objR2, fC, i2, ax2.h(), n70Var2, 0, 0);
                         n70Var2.q(true);
                     } else {
                         n70Var2.Z();
@@ -1834,12 +1830,12 @@ public final class MainActivity extends vi {
             context.getClass();
             long jE2 = (context.getResources().getConfiguration().uiMode & 48) == 32 ? qf1.e(4292926937L) : qf1.e(4284572001L);
             if (z) {
-                if (i == R.drawable.games_outline) {
-                    i10 = R.drawable.games;
-                } else if (i == R.drawable.apps_outline) {
-                    i10 = R.drawable.apps;
-                } else if (i == R.drawable.ic_updates) {
-                    i10 = R.drawable.ic_updates_filled;
+                if (i == cu.uci.android.apklis.R.drawable.games_outline) {
+                    i10 = cu.uci.android.apklis.R.drawable.games;
+                } else if (i == cu.uci.android.apklis.R.drawable.apps_outline) {
+                    i10 = cu.uci.android.apklis.R.drawable.apps;
+                } else if (i == cu.uci.android.apklis.R.drawable.ic_updates) {
+                    i10 = cu.uci.android.apklis.R.drawable.ic_updates_filled;
                 } else {
                     i8 = i;
                 }
@@ -1859,7 +1855,7 @@ public final class MainActivity extends vi {
             ia3 ia3VarB = bf.b(f3, nr3.a0(200, 0, yc0Var, 2), "navHighlightAlpha", n70Var2, 20);
             t32 t32VarN = sa2.n(u22Var, n70Var2);
             ia3 ia3VarB2 = bf.b(((Boolean) t32VarN.getValue()).booleanValue() ? 0.18f : 0.0f, nr3.a0(120, 0, yc0Var, 2), "navPressedAlpha", n70Var2, 20);
-            boolean z3 = i == R.drawable.ic_search;
+            boolean z3 = i == cu.uci.android.apklis.R.drawable.ic_search;
             Object objR2 = n70Var2.R();
             if (objR2 == jwVar) {
                 objR2 = ih1.a(0.0f);
@@ -2043,7 +2039,6 @@ public final class MainActivity extends vi {
             }
             n70Var2.q(true);
             yc2.a(n70Var2, x63.d(e12Var, 4.0f));
-            f2 = f;
             ij3.b(str, null, z ? jE : j5, qc2.o(f2, 4294967296L), lz0.j, 0L, null, 0L, 0, false, 1, 0, null, n70Var2, ((i13 >> 6) & 14) | 196608, 3072, 122834);
             n70Var2 = n70Var2;
             n70Var2.q(true);

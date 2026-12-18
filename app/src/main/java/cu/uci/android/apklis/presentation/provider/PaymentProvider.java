@@ -1,5 +1,6 @@
 package cu.uci.android.apklis.presentation.provider;
 
+import cu.uci.android.apklis.data.local.AccountManagerHelper;
 import android.content.ContentProvider;
 import android.content.ContentValues;
 import android.content.Context;
@@ -12,7 +13,6 @@ import android.util.Log;
 import defpackage.c;
 import defpackage.g01;
 import defpackage.i42;
-import defpackage.j42;
 import defpackage.vt1;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -92,7 +92,7 @@ public final class PaymentProvider extends ContentProvider {
         }
         MatrixCursor matrixCursor = new MatrixCursor(g);
         SharedPreferences sharedPreferences = context.getSharedPreferences("payment_cache", 0);
-        i42 i42VarE = j42.e(context);
+        i42 i42VarE = AccountManagerHelper.e(context);
         String str3 = i42VarE != null ? i42VarE.a : "";
         Log.d("PaymentProvider", "Checking payment for package: ".concat(lastPathSegment));
         Log.d("PaymentProvider", "Using username: ".concat(str3));

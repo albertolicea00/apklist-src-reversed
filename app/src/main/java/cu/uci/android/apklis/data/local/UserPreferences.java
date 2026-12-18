@@ -1,5 +1,6 @@
 package cu.uci.android.apklis.data.local;
 
+import cu.uci.android.apklis.data.remote.ApklisApiService;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.util.Log;
@@ -12,7 +13,6 @@ import defpackage.ce0;
 import defpackage.g22;
 import defpackage.hc2;
 import defpackage.is2;
-import defpackage.j42;
 import defpackage.je3;
 import defpackage.lb3;
 import defpackage.ms2;
@@ -23,7 +23,6 @@ import defpackage.qt3;
 import defpackage.rf1;
 import defpackage.so;
 import defpackage.uq2;
-import defpackage.wh;
 import defpackage.wy1;
 import defpackage.xb3;
 import defpackage.yh0;
@@ -39,11 +38,11 @@ import java.util.regex.Pattern;
  */
 public final class UserPreferences {
     public final AppApplication a;
-    public final wh b;
+    public final ApklisApiService b;
     public final SharedPreferences c;
     public final Gson d;
 
-    public UserPreferences(AppApplication appApplication, wh whVar) {
+    public UserPreferences(AppApplication appApplication, ApklisApiService whVar) {
         this.a = appApplication;
         this.b = whVar;
         SharedPreferences sharedPreferences = appApplication.getSharedPreferences("user_prefs", 0);
@@ -185,10 +184,10 @@ public final class UserPreferences {
     }
 
     public final void e(is2 is2Var) {
-        je3 je3Var = j42.a;
+        je3 je3Var = AccountManagerHelper.a;
         AppApplication appApplication = this.a;
-        String strD = j42.d(appApplication);
-        String strH = j42.h(appApplication);
+        String strD = AccountManagerHelper.d(appApplication);
+        String strH = AccountManagerHelper.h(appApplication);
         if (strD == null || strD.length() == 0) {
             String string = appApplication.getString(R.string.user_no_session);
             string.getClass();
@@ -223,18 +222,18 @@ public final class UserPreferences {
         ot3Var.i = sharedPreferences.getString("code", null);
         ot3Var.j = sharedPreferences.getInt("unread_notifications", 0);
         AppApplication appApplication = this.a;
-        ot3Var.g = j42.d(appApplication);
-        ot3Var.h = j42.h(appApplication);
+        ot3Var.g = AccountManagerHelper.d(appApplication);
+        ot3Var.h = AccountManagerHelper.h(appApplication);
         return ot3Var;
     }
 
     public final boolean h() {
         Long lValueOf;
-        je3 je3Var = j42.a;
+        je3 je3Var = AccountManagerHelper.a;
         AppApplication appApplication = this.a;
-        String strD = j42.d(appApplication);
+        String strD = AccountManagerHelper.d(appApplication);
         if (strD != null && strD.length() != 0) {
-            String strF = j42.f(appApplication, "token_expiry");
+            String strF = AccountManagerHelper.f(appApplication, "token_expiry");
             if (strF != null) {
                 lValueOf = xb3.J(strF);
             } else {
@@ -244,11 +243,11 @@ public final class UserPreferences {
                 lValueOf = j != 0 ? Long.valueOf(j) : null;
             }
             if (lValueOf == null || lValueOf.longValue() == 0 || System.currentTimeMillis() < lValueOf.longValue()) {
-                String strD2 = j42.d(appApplication);
+                String strD2 = AccountManagerHelper.d(appApplication);
                 if (strD2 != null && qb3.h0(strD2).toString().length() != 0) {
                     return true;
                 }
-                j42.j(appApplication);
+                AccountManagerHelper.j(appApplication);
                 this.c.edit().clear().apply();
                 ce0.s = null;
                 ce0.t = null;

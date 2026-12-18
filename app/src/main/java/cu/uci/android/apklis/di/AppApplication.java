@@ -1,5 +1,7 @@
 package cu.uci.android.apklis.di;
 
+import cu.uci.android.apklis.data.local.UserPreferences;
+import cu.uci.android.apklis.data.remote.ApklisApiService;
 import android.app.Application;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -18,13 +20,11 @@ import defpackage.kn;
 import defpackage.la3;
 import defpackage.ni;
 import defpackage.rf1;
-import defpackage.rt3;
 import defpackage.t62;
 import defpackage.to1;
 import defpackage.u00;
 import defpackage.un;
 import defpackage.v42;
-import defpackage.wh;
 import defpackage.xv;
 import defpackage.y21;
 import defpackage.zs1;
@@ -37,7 +37,7 @@ import defpackage.zs1;
  */
 public final class AppApplication extends Application {
     public kn e;
-    public rt3 f;
+    public UserPreferences f;
     public to1 g;
     public final PackageInstallReceiver h = new PackageInstallReceiver();
     public v42 i;
@@ -56,8 +56,8 @@ public final class AppApplication extends Application {
         throw null;
     }
 
-    public final rt3 b() {
-        rt3 rt3Var = this.f;
+    public final UserPreferences b() {
+        UserPreferences rt3Var = this.f;
         if (rt3Var != null) {
             return rt3Var;
         }
@@ -95,9 +95,9 @@ public final class AppApplication extends Application {
             la3Var.getClass();
             la3Var.i(null, boolValueOf);
         }
-        wh whVarU = ce0.u();
+        ApklisApiService whVarU = ce0.u();
         this.e = new kn(this, whVarU);
-        this.f = new rt3(this, whVarU);
+        this.f = new UserPreferences(this, whVarU);
         this.g = new to1(this, whVarU);
         this.i = new v42();
         if (Build.VERSION.SDK_INT >= 26) {

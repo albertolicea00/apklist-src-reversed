@@ -1,5 +1,6 @@
 package cu.uci.android.apklis.data.remote;
 
+import cu.uci.android.apklis.data.model.LicenseResponse;
 import com.google.gson.JsonObject;
 import defpackage.an2;
 import defpackage.ao;
@@ -37,7 +38,6 @@ import defpackage.rm;
 import defpackage.rz;
 import defpackage.td2;
 import defpackage.ud2;
-import defpackage.uo1;
 import defpackage.ux;
 import defpackage.v72;
 import defpackage.vc3;
@@ -151,7 +151,7 @@ public interface ApklisApiService {
     hx<rh2> b(@ot qh2 request);
 
     @n21("license/v1/license/history/")
-    hx<List<uo1>> c(@ym2("status") String status, @ym2("device") String deviceId);
+    hx<List<LicenseResponse>> c(@ym2("status") String status, @ym2("device") String deviceId);
 
     @ud2("o/user/activate_user/")
     @m22
@@ -222,7 +222,7 @@ public interface ApklisApiService {
     hx<pt3> x(@mg2("username") String username, @ot gt3 body);
 
     @n21("license/v1/license/history/")
-    hx<List<uo1>> y(@ym2("status") String status);
+    hx<List<LicenseResponse>> y(@ym2("status") String status);
 
     @n21("v3/application/")
     hx<hm> z(@ym2("package_name") String packageName);

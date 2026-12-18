@@ -1,5 +1,6 @@
 package cu.uci.android.apklis.presentation.provider;
 
+import cu.uci.android.apklis.data.local.AccountManagerHelper;
 import android.accounts.Account;
 import android.accounts.AccountManager;
 import android.content.ContentProvider;
@@ -17,7 +18,6 @@ import android.util.Log;
 import defpackage.g01;
 import defpackage.i42;
 import defpackage.j2;
-import defpackage.j42;
 import defpackage.me1;
 import defpackage.q30;
 import defpackage.rf1;
@@ -156,7 +156,7 @@ public final class ApklisLicenseProvider extends ContentProvider {
                                 throw new NoSuchElementException(e.getMessage());
                             }
                         } catch (PackageManager.NameNotFoundException e2) {
-                            e = e2;
+                            PackageManager.NameNotFoundException e = e2;
                             Log.e("ApklisLicenseProvider", "Error checking caller identity", e);
                             if (!z3) {
                             }
@@ -225,7 +225,7 @@ public final class ApklisLicenseProvider extends ContentProvider {
                                 } else {
                                     context = getContext();
                                     if (context != null) {
-                                        i42VarE = j42.e(context);
+                                        i42VarE = AccountManagerHelper.e(context);
                                         if (i42VarE != null) {
                                             Log.i("ApklisLicenseProvider", "AccountManager empty or failed — falling back to SharedPreferences account data");
                                             matrixCursor.addRow(new String[]{i42VarE.a, i42VarE.b, i42VarE.c, i42VarE.d});
@@ -241,7 +241,7 @@ public final class ApklisLicenseProvider extends ContentProvider {
                     }
                 }
             } catch (PackageManager.NameNotFoundException e4) {
-                e = e4;
+                PackageManager.NameNotFoundException e = e4;
                 z = false;
                 z2 = false;
             }
@@ -310,7 +310,7 @@ public final class ApklisLicenseProvider extends ContentProvider {
                 } else {
                     context = getContext();
                     if (context != null) {
-                        i42VarE = j42.e(context);
+                        i42VarE = AccountManagerHelper.e(context);
                         if (i42VarE != null) {
                             Log.i("ApklisLicenseProvider", "AccountManager empty or failed — falling back to SharedPreferences account data");
                             matrixCursor.addRow(new String[]{i42VarE.a, i42VarE.b, i42VarE.c, i42VarE.d});
