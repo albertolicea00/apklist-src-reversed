@@ -51,7 +51,7 @@ See [metadata extraction](docs/target-metadata.md) to reproduce these values fro
 | Static extraction (`src/`, `smali/`, `app/`) | Complete for current APK | Decompiled with JADX `1.5.6` and Apktool `3.0.3`; local smali archived to `.workspace/archives/smali-2.0.1.202609030.zip`. |
 | Clean Java reconstruction | Main package complete | 24/26 exact source links: 20 top-level entrypoints plus 4 `defpackage` collaborators; the 2 unlinked files (`R.java`, a synthetic lambda) are reviewed in `docs/unmapped-source-review.md`. |
 | Protocol and feature analysis | Static baseline complete | Architecture, installer, payments, networking, security, storage, and domain model documented in `docs/`. |
-| Build and behavioral validation | In progress | `make compile-audit` passes the parse phase but fails attribution with 3,165 errors in 24 files, dominated by synthetic `defpackage.*` imports (`docs/java-compilation.md`); isolated emulator runtime checks pending. |
+| Build and behavioral validation | In progress | `make compile-audit` passes the parse phase but fails attribution with 2,892 errors in 24 files (down from 3,165), all traced to R8 classes in the unnamed package that Java cannot import from named packages (`docs/java-compilation.md`); isolated emulator runtime checks pending. |
 
 See the [task list](TODO.md) for specific remaining work. Paused sessions record a temporary checkpoint in `.workspace/handoff.md`. The bar above tracks completed checklist items; full reconstruction and Android behavior remain unverified.
 

@@ -5,6 +5,7 @@
 - Corrected stale `README.md` project-status table: extraction complete, main-package reconstruction complete (24/26), static analysis complete, build validation in progress.
 - Re-ran `make compile-audit` against `android-36/android.jar` and `.workspace/tools/target-bytecode.jar`: unchanged at 3,165 attribution errors in 24 files; marked the compile-audit setup task done in `TODO.md` (32/34) and refreshed progress via `make progress`.
 - Regenerated the stale pre-decompilation repository inventory table in `README.md`.
+- `make compile-audit` (`android-36`): 3,165 → 2,892 errors in 24 files. `scripts/compile-reconstruction.py` now excludes mapped reconstructed classes (27 entries, `bytecode_excluded_reconstructed_classes`) from a filtered bytecode jar; clean sources reference `ApklisApiService`/`AccountManagerHelper`/`UserPreferences`/`LicenseResponse` instead of `wh`/`j42`/`rt3`/`uo1`; `R` resource references are fully qualified where bytecode fields named `R` obscure the class; fixed JADX local/capture/int-as-boolean artifacts in `ApklisLicenseProvider`, `AppDetailActivity`, `MainActivity`. Remaining errors are all unnamed-package (JLS 7.5) references, documented in `docs/java-compilation.md`.
 
 ## 2026-12-16 — cu.uci.android.apklis-v202609030.apk — SHA-256: `4d23c1a911ed4a9b53762ab44fe8f6371a58a32072c055c26444b9de25ace305`
 
