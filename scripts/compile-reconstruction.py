@@ -114,11 +114,30 @@ def main():
     if replacements != 1:
         parser.error("Raw R package differs from the expected target namespace")
     generated_r.write_text(clean_r)
+    # Reconstructed app classes must come from the clean sources, not from the
+    # obfuscated APK bytecode. mappings/classes.json keys name the original
+    # bytecode classes; R8 root-package collaborators are keyed as
+    # ``defpackage.X`` (JADX convention) but live in the unnamed package of the
+    # converted jar, so they map to ``X.class``. Inner classes are excluded too.
+    mapping = json.loads((root / "mappings/classes.json").read_text())["classes"]
+    reconstructed = {(name[len("defpackage."):] if name.startswith("defpackage.") else name)
+                     .replace(".", "/") for name in mapping}
+    filtered_jar = run / "target-bytecode-without-reconstructed.jar"
+    excluded_entries = []
+    with zipfile.ZipFile(jars["bytecode_jar"]) as source_jar, \
+            zipfile.ZipFile(filtered_jar, "w", zipfile.ZIP_DEFLATED) as target_jar:
+        for entry in source_jar.infolist():
+            stem = entry.filename[:-len(".class")] if entry.filename.endswith(".class") else None
+            if stem is not None and (stem in reconstructed or stem.split("$", 1)[0] in reconstructed):
+                excluded_entries.append(entry.filename)
+                continue
+            target_jar.writestr(entry, source_jar.read(entry))
+    classpath = [jars["android_jar"], filtered_jar]
     argfile = run / "sources.txt"
     argfile.write_text("\n".join(quote_arg(path) for path in sources + [generated_r]) + "\n")
     command = [javac, "-J-Duser.language=en", "-J-Duser.country=US", "-proc:none",
                "-Xmaxerrs", "10000", "-Xmaxwarns", "10000", "-encoding", "UTF-8",
-               "-classpath", os.pathsep.join(str(p) for p in jars.values()),
+               "-classpath", os.pathsep.join(str(p) for p in classpath),
                "-sourcepath", "", "-d", str(classes), "@" + str(argfile)]
     version = subprocess.run([javac, "-version"], capture_output=True, text=True,
                              timeout=15)
@@ -159,6 +178,7 @@ def main():
         "error_diagnostics": len(errors),
         "warning_diagnostics": sum(r["severity"] == "warning" for r in records),
         "error_files": len({r["file"] for r in errors}),
+        "bytecode_excluded_reconstructed_classes": len(excluded_entries),
         "diagnostic_limit": 10000, "diagnostics_may_be_capped": len(errors) >= 10000,
         "global_errors": global_messages, "inputs_changed_during_run": sorted(changed),
         "dependencies_changed_during_run": changed_dependencies,
